@@ -48,7 +48,7 @@ Available models:
 - `llama-3.3-70b` - Llama 3.3 70B (70 billion parameters, ~2100 tokens/s)
 - `gpt-oss-120b` - OpenAI GPT OSS (120 billion parameters, ~3000 tokens/s)
 - `qwen-3-32b` - Qwen 3 32B (32 billion parameters, ~2600 tokens/s)
-- `qwen-3-235b-a22b-instruct-2507` - Qwen 3 235B Instruct (235 billion, ~1400 tokens/s, Preview)
+- `qwen-3-235b-a22b-instruct-2507` - Qwen 3 235B Instruct (235 billion parameters, ~1400 tokens/s, Preview)
 - `zai-glm-4.6` - Z.ai GLM 4.6 (357 billion parameters, ~1000 tokens/s, Preview, Default)
 
 You can also set the `CEREBRAS_MODEL` environment variable to change the default model.

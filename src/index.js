@@ -51,7 +51,7 @@ Usage:
 Options:
   -c, --config              Run interactive configuration wizard
   -r, --remove              Remove MCP server configuration
-  -m, --model <model-name>  Specify which Cerebras model to use (default: ${config.cerebrasModel})
+  -m, --model <model-name>  Specify which Cerebras model to use (default: zai-glm-4.6)
   -h, --help                Display this help message
 
 Available Models:
@@ -64,7 +64,7 @@ Examples:
   cerebras-mcp -m qwen-3-32b                   # Use Qwen 3 32B (shorthand)
   cerebras-mcp --config                        # Configure API keys
 
-For more information, visit: https://github.com/Cerebras/cerebras-code-mcp
+For more information, visit: https://github.com/kevint-cerebras/cerebras-mcp
       `);
       return;
     }
@@ -94,6 +94,7 @@ For more information, visit: https://github.com/Cerebras/cerebras-code-mcp
     
     console.error('Cerebras Code MCP Server starting...');
     console.error(`📝 Debug logs will be written to: ${LOG_FILE}`);
+    console.error(`🤖 Using model: ${AVAILABLE_MODELS[config.cerebrasModel].name} (${config.cerebrasModel})`);
     
     await debugLog('=== SERVER STARTUP ===');
     await debugLog('Cerebras Code MCP Server starting...');
