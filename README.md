@@ -35,14 +35,37 @@ Use the setup wizard to configure the tool on your machine.
 
 If you're using Cursor, it will ask you to copy and paste a prompt into your Cursor User Rules.
 
-## 4. Removal/Cleanup (Optional)
+## 4. Model Selection (Optional)
+
+By default, Cerebras Code MCP uses the `zai-glm-4.6` model. You can specify a different model using the `--model` flag:
+
+```bash
+cerebras-mcp --model llama-3.3-70b
+```
+
+Available models:
+- `llama3.1-8b` - Llama 3.1 8B (8 billion parameters, ~2200 tokens/s)
+- `llama-3.3-70b` - Llama 3.3 70B (70 billion parameters, ~2100 tokens/s)
+- `gpt-oss-120b` - OpenAI GPT OSS (120 billion parameters, ~3000 tokens/s)
+- `qwen-3-32b` - Qwen 3 32B (32 billion parameters, ~2600 tokens/s)
+- `qwen-3-235b-a22b-instruct-2507` - Qwen 3 235B Instruct (235 billion, ~1400 tokens/s, Preview)
+- `zai-glm-4.6` - Z.ai GLM 4.6 (357 billion parameters, ~1000 tokens/s, Preview, Default)
+
+You can also set the `CEREBRAS_MODEL` environment variable to change the default model.
+
+To see all options:
+```bash
+cerebras-mcp --help
+```
+
+## 5. Removal/Cleanup (Optional)
 ```bash
 cerebras-mcp --remove
 ```
 
 Use the removal wizard to clean up configurations for any IDE or perform a complete cleanup.
 
-## 5. Usage
+## 6. Usage
 
 The MCP tool will appear as `write` in your tool list. It supports:
 

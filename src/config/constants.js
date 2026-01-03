@@ -1,3 +1,39 @@
+// Available Cerebras models
+export const AVAILABLE_MODELS = {
+  'llama3.1-8b': {
+    name: 'Llama 3.1 8B',
+    params: '8 billion',
+    speed: '~2200 tokens/s'
+  },
+  'llama-3.3-70b': {
+    name: 'Llama 3.3 70B',
+    params: '70 billion',
+    speed: '~2100 tokens/s'
+  },
+  'gpt-oss-120b': {
+    name: 'OpenAI GPT OSS',
+    params: '120 billion',
+    speed: '~3000 tokens/s'
+  },
+  'qwen-3-32b': {
+    name: 'Qwen 3 32B',
+    params: '32 billion',
+    speed: '~2600 tokens/s'
+  },
+  'qwen-3-235b-a22b-instruct-2507': {
+    name: 'Qwen 3 235B Instruct',
+    params: '235 billion',
+    speed: '~1400 tokens/s',
+    preview: true
+  },
+  'zai-glm-4.6': {
+    name: 'Z.ai GLM 4.6',
+    params: '357 billion',
+    speed: '~1000 tokens/s',
+    preview: true
+  }
+};
+
 // Configuration - API keys and settings
 export const config = {
   // Cerebras configuration
@@ -12,6 +48,13 @@ export const config = {
   openRouterSiteName: process.env.OPENROUTER_SITE_NAME || 'Cerebras MCP',
   openRouterModel: 'qwen/qwen3-coder'
 };
+
+// Allow runtime model selection
+export function setModel(modelName) {
+  if (AVAILABLE_MODELS[modelName]) {
+    config.cerebrasModel = modelName;
+  }
+}
 
 // Debug logging to file  
 import path from 'path';

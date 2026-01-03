@@ -9,22 +9,87 @@
  * - write: For file creation, code generation, and code edits
  */
 
-import { config, debugLog, LOG_FILE } from './config/constants.js';
+import { parseArgs } from 'node:util';
+import { config, debugLog, LOG_FILE, setModel, AVAILABLE_MODELS } from './config/constants.js';
 import { interactiveConfig, removalWizard } from './config/interactive-config.js';
 import { startServer } from './server/mcp-server.js';
 
 // Main function
 async function main() {
   try {
+    // Parse CLI arguments
+    const { values } = parseArgs({
+      options: {
+        config: {
+          type: 'boolean',
+          short: 'c'
+        },
+        remove: {
+          type: 'boolean',
+          short: 'r'
+        },
+        model: {
+          type: 'string',
+          short: 'm'
+        },
+        help: {
+          type: 'boolean',
+          short: 'h'
+        }
+      },
+      strict: false  // Allow unknown options to not break existing functionality
+    });
+    
+    // Check for help flag
+    if (values.help) {
+      console.log(`
+Cerebras Code MCP Server
+
+Usage:
+  cerebras-mcp [options]
+
+Options:
+  -c, --config              Run interactive configuration wizard
+  -r, --remove              Remove MCP server configuration
+  -m, --model <model-name>  Specify which Cerebras model to use (default: ${config.cerebrasModel})
+  -h, --help                Display this help message
+
+Available Models:
+${Object.entries(AVAILABLE_MODELS).map(([key, model]) => 
+  `  ${key.padEnd(35)} - ${model.name} (${model.params})`
+).join('\n')}
+
+Examples:
+  cerebras-mcp --model llama-3.3-70b          # Use Llama 3.3 70B
+  cerebras-mcp -m qwen-3-32b                   # Use Qwen 3 32B (shorthand)
+  cerebras-mcp --config                        # Configure API keys
+
+For more information, visit: https://github.com/Cerebras/cerebras-code-mcp
+      `);
+      return;
+    }
+    
     // Check for configuration flags
-    if (process.argv.includes('--config')) {
+    if (values.config) {
       await interactiveConfig();
       return;
     }
     
-    if (process.argv.includes('--remove')) {
+    if (values.remove) {
       await removalWizard();
       return;
+    }
+    
+    // Handle model selection
+    if (values.model) {
+      if (AVAILABLE_MODELS[values.model]) {
+        setModel(values.model);
+        console.error(`✓ Using model: ${AVAILABLE_MODELS[values.model].name} (${values.model})`);
+      } else {
+        console.error(`⚠️  Unknown model: ${values.model}`);
+        console.error(`Available models: ${Object.keys(AVAILABLE_MODELS).join(', ')}`);
+        console.error(`Falling back to default model: ${config.cerebrasModel}`);
+      }
     }
     
     console.error('Cerebras Code MCP Server starting...');
